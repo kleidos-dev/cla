@@ -23,6 +23,7 @@ export const WORKER_DIR = join(here, "..", "..", "worker") + "/";
 export const FAKE_WRANGLER = join(here, "fake-wrangler");
 export const FAKE_GH = join(here, "fake-gh");
 export const BREAK_SPAWN = join(here, "break-spawn.ts");
+export const NOFILE = join(here, "nofile.py");
 export const ORG_ID = 357318718;
 export const CODE = "abc123def456";
 
@@ -271,7 +272,7 @@ export interface Child {
   tmp: string;
 }
 
-/** How a child is started: a module it loads first (--import), and the most file descriptors it may hold (ulimit -n). */
+/** How a child is started: a module it loads first (--import), and the most file descriptors it may hold (nofile.py). */
 export interface ChildOptions {
   preload?: string;
   descriptors?: number;
@@ -281,8 +282,8 @@ export async function runChild(script: string, args: string[], env: Record<strin
   const work = scratch("cla-work-");
   const tmp = scratch("cla-tmp-");
   const node = [...hookArgs(), ...(opts.preload ? ["--import", opts.preload] : []), script, ...args];
-  // The limit and the command reach the shell as arguments: its script is a constant.
-  const [cmd, argv] = opts.descriptors ? ["/bin/sh", ["-c", 'ulimit -n "$1" && shift && exec "$@"', "sh", String(opts.descriptors), process.execPath, ...node]] : [process.execPath, node];
+  // Under a limit, nofile.py sets it and becomes Node; no shell reads the command or its arguments.
+  const [cmd, argv] = opts.descriptors ? ["python3", ["-I", NOFILE, String(opts.descriptors), process.execPath, ...node]] : [process.execPath, node];
   const child = spawn(cmd, argv, { cwd: work, env: { PATH: process.env.PATH ?? "", HOME: work, TMPDIR: tmp, ...env }, stdio: ["ignore", "pipe", "pipe"] });
   let out = "";
   let stdout = "";

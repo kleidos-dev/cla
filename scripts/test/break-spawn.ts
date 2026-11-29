@@ -1,9 +1,9 @@
 // SPDX-FileCopyrightText: 2026 José M. Requena Plens
 // SPDX-License-Identifier: MIT
 // Loaded with --import into a setup script run as a child, under a low
-// `ulimit -n`: it makes the script's first start of a command fail as a
-// machine would, at the first existsSync() (the call just before main()
-// starts wrangler). BREAK_SPAWN names how:
+// descriptor limit (nofile.py): it makes the script's first start of a
+// command fail as a machine would, at the first existsSync() (the call just
+// before main() starts wrangler). BREAK_SPAWN names how:
 //   descriptors  every file descriptor is taken, so spawn() starts nothing
 //                and gives the child no pipes (EMFILE); they are given back
 //                once that spawn() has returned.

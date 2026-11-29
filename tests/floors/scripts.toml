@@ -33,3 +33,4 @@ exclusions = 15
 "scripts/test/check-agreement.test.ts" = 25
 "scripts/test/create-github-app.test.ts" = 46
 "scripts/test/create-signin-app.test.ts" = 39
+"scripts/test/support.test.ts" = 3
