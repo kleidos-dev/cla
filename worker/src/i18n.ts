@@ -200,9 +200,9 @@ const EN: Strings = {
     h1: "Accept the agreement",
     summaryLabel: "What the agreement says",
     summary: [
-      ["You keep", "your copyright and every right in your work."],
+      ["You keep", "your copyright: the licence is non-exclusive, and you stay free to use and license your work as you wish."],
       ["You grant", "José M. Requena Plens a free, non-exclusive licence to publish your contribution under the project's open-source licence and to license it under other terms."],
-      ["Including", "paid commercial licences. Each version with your contribution also stays available under an open-source licence (Addendum, clause 10)."],
+      ["Including", "paid commercial licences. Each published version with your contribution is also made available, with its source, under an open-source licence (Addendum, clause 10)."],
     ],
     button: "I agree and sign",
     note: (login, pr) => `The button posts the sentence above as a comment by @${login} on ${pr}. That comment is your signature, and the public register records it.`,
@@ -336,9 +336,9 @@ const ES: Strings = {
     h1: "Acepta el acuerdo",
     summaryLabel: "Qué dice el acuerdo",
     summary: [
-      ["Conservas", "tus derechos de autor y todos los derechos sobre tu obra."],
+      ["Conservas", "tus derechos de autor: la licencia es no exclusiva y sigues siendo libre de usar y licenciar tu obra como quieras."],
       ["Concedes", "a José M. Requena Plens una licencia gratuita y no exclusiva para publicar tu aportación con la licencia libre del proyecto y licenciarla en otras condiciones."],
-      ["Incluye", "licencias comerciales de pago. Cada versión que contenga tu aportación seguirá disponible también con una licencia libre (Anexo, cláusula 10)."],
+      ["Incluye", "licencias comerciales de pago. Cada versión publicada que contenga tu aportación se pone también a disposición del público, con su código fuente, con una licencia libre (Anexo, cláusula 10)."],
     ],
     button: "Acepto y firmo",
     note: (login, pr) => `El botón publica la frase de arriba como comentario de @${login} en ${pr}. Ese comentario es tu firma, y el registro público lo anota.`,
@@ -346,7 +346,7 @@ const ES: Strings = {
     translation: {
       summary: "Qué dice esta frase (traducción informativa)",
       body: (short, version) =>
-        `«He leído y acepto el Acuerdo de Contribución de Kleidos, versión ${version} (SHA-256 ${short}), formado por el texto del acuerdo y su Anexo. Entiendo que permite a José M. Requena Plens licenciar mis aportaciones también en otras condiciones, incluidas licencias comerciales de pago. Soy mayor de edad y estoy facultado para licenciar lo que aporto». Se publica en inglés, que es el texto que obliga.`,
+        `«He leído y acepto el Acuerdo de Contribución de Kleidos, versión ${version} (SHA-256 ${short}), formado por el texto del acuerdo y su Anexo. Entiendo que permite a José M. Requena Plens licenciar mis aportaciones también en otras condiciones, incluidas licencias comerciales de pago. Soy mayor de edad y estoy facultado para licenciar lo que aporto». La frase está en inglés, que es el texto que obliga.`,
     },
     error: "Marca la casilla para aceptar. No se ha firmado nada.",
     foldTitle: "Leer el acuerdo completo",

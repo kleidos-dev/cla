@@ -107,7 +107,7 @@ describe("signing by signing in (version 2)", () => {
 
     const html = await (await b.get(path)).text();
     expect(html).toContain("Kleidos Addendum to the Contributor Agreement (version 2)");
-    expect(html).toContain("1.5 When the Agreement is accepted electronically, &quot;You&quot; is the holder of the GitHub account with which the acceptance is made");
+    expect(html).toContain("1.5 When the individual version of the Agreement is accepted, &quot;You&quot; is the holder of the GitHub account with which the acceptance is made");
     expect(html).toContain('<label for="accept-box" lang="en">' + SENTENCE_V2.replaceAll("'", "&#39;") + "</label>");
     expect(html).toContain("The button records in the public register that @alice accepts the sentence above. That confirmation is your signature; nothing is posted on");
     expect(html).not.toContain("posts the sentence above as a comment");

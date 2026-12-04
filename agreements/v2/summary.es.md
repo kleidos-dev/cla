@@ -12,7 +12,7 @@ Un acuerdo que aceptas una sola vez antes de que se fusione tu primera aportaci�
 ## Qué conservas
 
 - **Sigues siendo el autor y el titular** de lo que aportas. La licencia es no exclusiva: puedes seguir usando tu trabajo y licenciarlo a quien quieras y como quieras.
-- **Tus derechos morales** (que se te reconozca como autor, que no se desfigure tu obra) no se ceden ni se renuncian. Tu autoría queda reconocida en el historial de commits del repositorio con el nombre o el seudónimo de tu cuenta; puedes pedir que se cambie o se quite en las versiones siguientes.
+- **Tus derechos morales** (que se te reconozca como autor, que no se desfigure tu obra) no se ceden ni se renuncian. Tu autoría queda reconocida en el historial de commits del repositorio con el nombre o el seudónimo de tu cuenta; puedes pedir que se cambie o se quite en las versiones siguientes. Aceptas que ese reconocimiento basta en todo uso, también en productos y licencias comerciales, y autorizas los cambios propios del desarrollo (corregir, adaptar, reestructurar, traducir, usar en parte o eliminar), sin perder tu derecho a oponerte a un cambio que perjudique tus intereses legítimos o tu reputación.
 - **Los derechos que la ley no deja renunciar** siguen intactos.
 
 ## Qué concedes
@@ -20,28 +20,31 @@ Un acuerdo que aceptas una sola vez antes de que se fusione tu primera aportaci�
 - A **José M. Requena Plens**, la persona que mantiene Kleidos, una licencia **gratuita, no exclusiva, mundial y por toda la duración de los derechos** sobre cada aportación que envíes, para reproducirla, distribuirla, comunicarla al público y transformarla.
 - Una licencia sobre **las patentes tuyas** que tu aportación use, en las condiciones de la plantilla.
 - Para lo que no es software (esquemas, diseños, modelos 3D, gráficos, datos), también los derechos de diseño, de base de datos y de topografías que tengas sobre ello. Ninguna parte concede licencia de marca.
-- La licencia **se concede aportación a aportación**, al enviar cada una, y no cubre obras que no hayas enviado.
+- La licencia **se concede aportación a aportación**, al enviar cada una, y no cubre obras que no hayas enviado. Lo que enviaste antes de aceptar y aún no se había fusionado queda cubierto desde que aceptas.
+- Si más adelante cedes en exclusiva tus derechos sobre una aportación, lo harás respetando estas licencias y se lo dirás a quien los adquiera.
 
 ## Para qué
 
 Para poder **publicar tu aportación con la licencia libre del proyecto** y, además, **licenciarla a terceros en otras condiciones, incluidas licencias comerciales de pago** (las llamadas excepciones comerciales), y cambiar la licencia en el futuro. No recibirás pago ni parte de los ingresos.
 
-El Anexo incluye un compromiso: cada vez que se publique una versión que contenga tu aportación, esa versión estará también al alcance del público con la licencia libre que tenía el repositorio cuando la enviaste, con una versión posterior de esa licencia o con otra licencia aprobada por la Open Source Initiative.
+El Anexo incluye un compromiso: cada vez que se publique una versión que contenga tu aportación, en los repositorios de Kleidos o en cualquier otro sitio, esa versión estará también al alcance del público, con su código fuente, con la licencia libre que tenía el repositorio cuando la enviaste, con una versión posterior de esa licencia o con otra licencia aprobada por la Open Source Initiative. Una licencia comercial se concede además de la versión libre, nunca en su lugar.
+
+Ese compromiso acompaña a los derechos: obliga igual a quien ocupe el lugar de José M. Requena Plens o publique Kleidos en su lugar, aunque la transmisión resultara ineficaz, y sigue vigente aunque el acuerdo termine.
 
 ## Qué declaras
 
-Que, hasta donde sabes, lo que aportas es creación tuya o indicas lo que no lo es; que puedes licenciarlo (si lo hiciste para tu empresa o tu centro de trabajo, quien tiene los derechos debe firmar la versión de entidad o autorizarte por escrito); que eres mayor de edad; que señalas las partes producidas por una herramienta de generación automática; y que no conoces nada que impida usarlo como permite el acuerdo. La aportación se entrega «tal cual», sin garantías.
+Que, hasta donde sabes, lo que aportas es creación tuya o indicas lo que no lo es; que puedes licenciarlo (si lo hiciste para tu empresa o tu centro de trabajo, quien tiene los derechos debe firmar la versión de entidad o autorizarte por escrito); que eres mayor de edad (si no lo eres, no aceptas en la web: escribes a mail@kleidos.dev); que señalas las partes producidas por una herramienta de generación automática; y que no conoces nada que impida usarlo como permite el acuerdo. La aportación se entrega «tal cual», sin garantías.
 
 ## Duración, ley e idioma
 
-- Las licencias concedidas no se pueden revocar, salvo en los casos de patentes que prevé la plantilla y los que imponga la ley. Puedes dejar de contribuir cuando quieras y avisar por escrito de que el acuerdo no se aplicará a tus envíos posteriores.
+- Las licencias concedidas no se pueden revocar, salvo en los casos de patentes que prevé la plantilla y los que imponga la ley. Puedes dejar de contribuir cuando quieras y avisar por escrito de que el acuerdo no se aplicará a tus envíos posteriores: entonces se retira tu entrada del registro, y un envío posterior necesita una nueva aceptación.
 - Rige la **ley española**, sin quitarte la protección de las normas imperativas del país donde vives habitualmente. No se elige tribunal: decide el que designe la ley.
-- La posición de José M. Requena Plens puede pasar a una entidad que se haga cargo de Kleidos, a quien adquiera el proyecto o a sus herederos.
+- La posición de José M. Requena Plens puede pasar a una persona o entidad que se haga cargo de Kleidos, a quien adquiera el proyecto o a sus herederos y legatarios, que asumen sus obligaciones junto con los derechos, incluido el compromiso de la licencia libre. La transmisión se anuncia en los repositorios de Kleidos con una dirección de contacto.
 
 ## Cómo se acepta y qué se guarda
 
-Se acepta en [cla.kleidos.dev](https://cla.kleidos.dev): inicias sesión con GitHub, que solo sirve para saber qué cuenta eres, lees el resumen y el texto, marcas la casilla con la frase de aceptación y pulsas «I agree and sign». Esa confirmación es tu firma. No se publica nada en tu nombre: el registro público [kleidos-dev/cla](https://github.com/kleidos-dev/cla) comprueba con GitHub que la sesión era de tu cuenta y anota el número y el nombre de tu cuenta de GitHub, la versión aceptada con su resumen SHA-256 y la fecha y la hora que da GitHub, con un sello de tiempo sobre la entrada. Si la web no funciona, puedes publicar tú mismo la frase como comentario en tu pull request. No se guarda tu nombre real, tu correo ni tu dirección IP. El [aviso de privacidad](https://cla.kleidos.dev/privacy?lang=es) lo explica todo.
+Se acepta en [cla.kleidos.dev](https://cla.kleidos.dev): inicias sesión con GitHub, que solo sirve para saber qué cuenta eres, lees el resumen y el texto, marcas la casilla con la frase de aceptación y pulsas «I agree and sign». Esa confirmación es tu firma. No se publica nada en tu nombre: el registro público [kleidos-dev/cla](https://github.com/kleidos-dev/cla) comprueba con GitHub que la sesión era de tu cuenta y anota el número y el nombre de tu cuenta de GitHub, la versión aceptada con su resumen SHA-256 (el del fichero `SHA256SUMS`, que recoge el de cada texto) y la fecha y la hora que da GitHub, con un sello de tiempo sobre la entrada. También puedes aceptar publicando tú mismo la frase, sola y sin editar, como comentario en tu pull request; el registro lo anota del mismo modo. No se guarda tu nombre real, tu correo ni tu dirección IP. El [aviso de privacidad](https://cla.kleidos.dev/privacy?lang=es) lo explica todo.
 
 Si una entrada del registro lleva tu cuenta y tú no aceptaste, escribe a mail@kleidos.dev: lo examinamos contigo y la retiramos si la aceptación no se puede confirmar.
 
-Si contribuyes en nombre de una empresa o eres menor de edad, no firmes en la web: escribe a mail@kleidos.dev.
+Si contribuyes en nombre de una empresa o eres menor de edad, no firmes en la web: escribe a mail@kleidos.dev. Una empresa acepta por escrito (un documento firmado por quien puede obligarla, o un mensaje desde su dominio), indica las cuentas que contribuyen en su nombre, y su entrada en el registro público lo recoge.

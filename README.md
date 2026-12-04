@@ -15,7 +15,9 @@ Kleidos is published under the GNU GPL, version 3 or later. Every contributor ac
 
 Each version is made of two texts accepted together, in a single act. **English is the binding language**; the Spanish texts are for information. The version signed today is the one `registry/config.json` names as `current_version`.
 
-**Version 2** ([`agreements/v2/`](agreements/v2/)) is **current**. It differs from version 1 only in the Addendum, clause 1.5 (you accept by signing in at cla.kleidos.dev and confirming the sentence, and nothing is posted in your name; or, if the site is down, by posting the sentence yourself) and a new clause 1.6 (an entry that names you and that you did not make is looked into with you and removed if it cannot be confirmed). Its set digest is `a05d5ba2c12c829a14dd2316bc49afdf726bb2a0da14d71a17098fc427c88408`. Signatures under version 1 stay valid.
+**Version 2** ([`agreements/v2/`](agreements/v2/)) is **current**, and the only version accepted. It differs from version 1 only in the Addendum: clause 1.1 (the template and the Addendum are one agreement, "the Template" names the template alone), 1.2 (who "We" is after a transfer), 1.5 (you accept by signing in at cla.kleidos.dev and confirming the sentence, and nothing is posted in your name, or by posting the sentence yourself; the sentence adds nothing to what clause 5.1 states), the new 1.6 (an entry that names you and that you did not make is looked into with you and removed if it cannot be confirmed), 3 (the direct licence reaches every tier of recipients and survives death and insolvency), 4.2 and 4.4 (a contribution sent before you accept and not yet merged is covered from your acceptance), the new 4.5 (a later exclusive transfer of your rights respects these licences), 5.1(b), 5.1(c) and 5.3 (an employer's authorization, minors, how an organization accepts), the new 7.4 (patent claims by a successor or a controlled entity), 8 (a successor, or the person a failed transfer was meant for, keeps every obligation, the open-source commitment of clause 10 included), 9.2 (a notice that the agreement no longer applies removes your entry), 9.3 (clauses 3, 8 and 10 survive the end of the agreement), 10 (the commitment covers every publication, with its source, follows the rights, and a commercial exception is granted in addition to it, never in its place), 11, 12.3 (every Spanish text is informative) and 12.4 (what the set digest is). Its set digest is `3ddc36e3b3abb065d735616908b90581e9a8b934f0771d69fc3e8d6938586111`.
+
+Version 2 was corrected in place on 2026-12-04, by the owner's decision, while the register held no acceptance of it: its first text (set digest `a05d5ba2c12c829a14dd2316bc49afdf726bb2a0da14d71a17098fc427c88408`) was accepted only by the owner's own test signature, redacted on 2026-11-23, and stays in `registry/config.json` under `withdrawn` so that the history of the register keeps verifying. Version 1 is no longer accepted; nobody but that same test signature had accepted it.
 
 Version 1:
 
@@ -35,7 +37,7 @@ The text you accept is identified by the **set digest**, the SHA-256 of `SHA256S
 89c1d46b9b1048508d9acdba113620b08a45c57d7e067ee41dd2b816a839a61e
 ```
 
-Check it yourself with `sha256sum -c SHA256SUMS && sha256sum SHA256SUMS` inside `agreements/v1/`. A change to any of the three texts is a new version, accepted again and only for later contributions (Addendum 4.4).
+Check it yourself with `sha256sum -c SHA256SUMS && sha256sum SHA256SUMS` inside `agreements/v1/`. A change to any of the three texts is a new version, accepted again, for later contributions and those not yet merged (Addendum 4.2 and 4.4).
 
 ## How to sign
 
@@ -47,9 +49,9 @@ From version 2 on (the flow the site uses):
 4. Back on the page (step 2 of 2), read the summary, open the full text if you want, tick the box with the acceptance sentence and click **I agree and sign**. That confirmation is your signature. Nothing is posted anywhere in your name: the site hands your account id and your sign-in token to this repository's job `record.yml`, which asks GitHub itself whose token it is, records your acceptance with GitHub's date and time and a qualified time stamp, and deletes the app's authorization from your account.
 5. Within a minute the confirmation page shows your register entry, the bot's comment turns to "accepted" and `📝 CLA` turns green. Where the repository lets the app start an outside contributor's checks, the waiting checks start by themselves; elsewhere a maintainer starts them, and the comment says which. Later pull requests, in any Kleidos repository, are green from the start, and the bot posts no comment on them: you sign once per account.
 
-If the site is down, you can post the acceptance sentence yourself as a new comment on your pull request, alone and unedited; the register records it the same way (`method: "comment"`).
+You can also accept by posting the acceptance sentence yourself as a new comment on your pull request, alone and unedited, for instance if the site is down; the register records it the same way (`method: "comment"`).
 
-Under version 1 (the flow used until version 2 became current; its signatures stay valid):
+Under version 1 (the flow used until version 2 became current; version 1 is no longer accepted):
 
 1. Open your pull request in any Kleidos repository.
 2. The bot `kleidos-cla` posts a short comment, in English, with a **Sign the agreement** button that shows how many authors have signed, and the check `📝 CLA` shows "Action required". The repository's other checks wait.
@@ -57,19 +59,19 @@ Under version 1 (the flow used until version 2 became current; its signatures st
 4. Back on the page (step 2 of 2), read the summary, open the full text if you want, tick the box and click **I agree and sign**. The acceptance sentence is posted on the pull request under your account; that comment is your signature. The app's permission is revoked at once, and a confirmation page shows the register entry once it is recorded.
 5. Within a minute the register records it, the bot's comment turns to "accepted" and `📝 CLA` turns green. Where the repository lets the app start an outside contributor's checks, the waiting checks start by themselves; elsewhere a maintainer starts them, and the comment says which. Later pull requests, in any Kleidos repository, are green from the start, and the bot posts no comment on them.
 
-Each author of a pull request signs with their own account: the opener, every commit author and every `Co-authored-by:` co-author. The sentence is, for version 1 (version 2's is the same with `version 2 (SHA-256 a05d5ba2c12c)`, and is in `registry/config.json`):
+Each author of a pull request signs with their own account: the opener, every commit author and every `Co-authored-by:` co-author. The sentence is, for version 1 (version 2's is the same with `version 2 (SHA-256 3ddc36e3b3ab)`, and is in `registry/config.json`):
 
 ```text
 I have read and I accept the Kleidos Contributor Agreement, version 1 (SHA-256 89c1d46b9b10), made of the Contributor Agreement text and its Addendum. I understand that it lets José M. Requena Plens license my contributions under other terms as well, including paid commercial licences. I am of legal age and I am entitled to license what I contribute.
 ```
 
-If the site is down, you can post that sentence yourself as a new comment on your pull request, alone and unedited; the register records it the same way (`method: "comment"`). That fallback means that whatever can comment as your account (a token, the `gh` CLI, another app you authorized) can also accept for it: keep those in mind as you would your password. The register tells the two methods apart by the app's numeric id (`app_id` in `registry/config.json`), never by its name.
+You can also post the current version's sentence yourself as a new comment on your pull request, alone and unedited (Addendum, clause 1.5); the register records it the same way (`method: "comment"`). That path means that whatever can comment as your account (a token, the `gh` CLI, another app you authorized) can also accept for it: keep those in mind as you would your password. The register tells the two methods apart by the app's numeric id (`app_id` in `registry/config.json`), never by its name.
 
 ## Who signs
 
 - **You, for yourself**, on the site, if you are of legal age and what you contribute is yours to license.
 - **A company or other organization** signs the entity version outside the site: as a PDF with an electronic signature, or by email from the organization's domain to <mail@kleidos.dev>, with the GitHub account ids it authorizes. Its covered accounts then sign nothing. If you contribute as part of your job, this is probably you: do not sign on the site.
-- **Under 18:** your parent or guardian accepts by email to <mail@kleidos.dev>.
+- **Under 18:** do not sign on the site. Your parent or guardian accepts by email to <mail@kleidos.dev>, or, if you are over sixteen and live independently with the consent the law requires, you accept that way yourself (Addendum, clause 5.1(c)).
 - **No signature needed** (by numeric account id, never by login, in [`registry/config.json`](registry/config.json)): the project owner, Dependabot, GitHub Actions, and the review bots CodeRabbit and Greptile, whose suggestions are applied by a person who has signed. Any other automation account fails the check, and a maintainer looks.
 
 ## What is stored, and where
@@ -84,7 +86,7 @@ The register is public, on the branch [`signatures`](https://github.com/kleidos-
   "login_at_signing": "alice",
   "agreement": "kleidos-ca",
   "version": 2,
-  "set_sha256": "a05d5ba2c12c829a14dd2316bc49afdf726bb2a0da14d71a17098fc427c88408",
+  "set_sha256": "3ddc36e3b3abb065d735616908b90581e9a8b934f0771d69fc3e8d6938586111",
   "sentence_sha256": "…",
   "accepted_at": "2026-12-01T10:22:58Z",
   "method": "signin",
