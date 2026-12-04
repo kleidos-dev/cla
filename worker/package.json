@@ -49,6 +49,9 @@
     "@stryker-mutator/core": {
       "minimatch": "11.0.9"
     },
+    "miniflare": {
+      "ws": "8.23.1"
+    },
     "typed-rest-client": {
       "qs": "6.17.1"
     }
