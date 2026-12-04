@@ -42,7 +42,20 @@
               "patternProperties": { "^[a-z]+\\.md$": { "type": "string", "pattern": "^[0-9a-f]{64}$" } }
             },
             "flow": { "enum": ["comment", "signin"], "description": "How the site takes the acceptance: comment, kleidos-cla posts the sentence as the signer (version 1); signin, the signer signs in with the identity-only app, the recorder checks that sign-in with GitHub and nothing is posted (version 2 on). A sentence typed by hand is accepted under either" },
-            "sentence": { "type": "string", "minLength": 1 }
+            "sentence": { "type": "string", "minLength": 1 },
+            "withdrawn": {
+              "type": "array",
+              "description": "Texts this version's number carried before it was corrected in place, while nobody but the owner had signed it (version 2, on 2026-12-04). Only the verifier's walk over the history of signatures reads them, so that the commits that recorded and redacted the owner's test signature keep passing; a record under one never counts as a signature, and the recorder never writes one",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["set_sha256", "sentence"],
+                "properties": {
+                  "set_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+                  "sentence": { "type": "string", "minLength": 1 }
+                }
+              }
+            }
           }
         }
       },

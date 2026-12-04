@@ -23,6 +23,7 @@ from support import (
     REGISTRY,
     REPO,
     SENTENCE,
+    SENTENCE_V2,
     SIGNIN_CLIENT_ID,
     FakeGitHub,
     FakeWitness,
@@ -480,6 +481,30 @@ class Histories(RegisterTest):
         history.config = config_with(CONFIG_V2, accepted_versions=[2])
         history.record(comment_record(1))
         self.assertEqual(history.found(), [])
+
+    def test_a_text_withdrawn_from_its_version_still_verifies(self) -> None:
+        """Version 2 was corrected in place over the owner's redacted test signature."""
+        config = config_with(CONFIG_V2)
+        old = {"set_sha256": "e" * 64, "sentence": "the text before the correction"}
+        config["versions"]["2"]["withdrawn"] = [old]
+        record = signin_record(
+            1, set_sha256=old["set_sha256"], sentence_sha256=cla.sha256(old["sentence"])
+        )
+        history = self.history()
+        history.config = config
+        history.record(record)
+        last = history.add("redact: 1", {individual(1): None}, OWNER)
+        self.assertEqual(history.verify(), cla.Verified([], history.sha(last)))
+        # Its own sentence: the current one is not that text's.
+        history = self.history()
+        history.config = config
+        bad = history.record({**record, "sentence_sha256": cla.sha256(SENTENCE_V2)})
+        self.assertEqual(history.found(), [(bad, f"{individual(1)}: malformed record")])
+        # Anywhere else it is no text of the register's.
+        self.assertEqual(
+            cla.check_record(config, individual(1), dump(record)),
+            "the version or digest is not a published one",
+        )
 
     def test_a_commit_nobody_of_the_recorder_made(self) -> None:
         for facts in (

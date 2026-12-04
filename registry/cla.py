@@ -274,6 +274,25 @@ def record_published(config: dict[str, Any], rec: dict[str, Any]) -> bool:
     )
 
 
+def record_text(
+    config: dict[str, Any], rec: dict[str, Any], history: bool
+) -> dict[str, Any] | None:
+    """The text a signature record names: its version's own or, for the history check only, one
+    that version withdrew.
+
+    A text corrected under its own number while nobody but the owner had
+    signed it stays under ``withdrawn``, so that the commits that recorded
+    and then redacted those test signatures keep passing; a record under it
+    never counts as a signature, and the recorder never writes one."""
+    info: dict[str, Any] | None = config["versions"].get(str(rec.get("version")))
+    if record_published(config, rec):
+        return info
+    if not history or not info or not isinstance(rec.get("version"), int):
+        return None
+    withdrawn: list[dict[str, Any]] = info.get("withdrawn", [])
+    return next((t for t in withdrawn if t["set_sha256"] == rec.get("set_sha256")), None)
+
+
 # --- GitHub -----------------------------------------------------------------
 
 
@@ -1212,9 +1231,14 @@ def _pos_int(v: object) -> TypeGuard[int]:
     return type(v) is int and 0 < v <= MAX_INT
 
 
-def check_record(config: dict[str, Any], path: str, content: bytes) -> str | None:
+def check_record(
+    config: dict[str, Any], path: str, content: bytes, history: bool = False
+) -> str | None:
     """The shape of one record file (registry/schema/), checked field by field;
     worker/src/registry.ts isSignatureRecord does the same.
+
+    ``history`` is the verifier's walk over every commit, the one place a
+    withdrawn text of a version is still a published one (record_text).
     """
     rec = parse_json(content)
     if not isinstance(rec, dict):
@@ -1224,10 +1248,11 @@ def check_record(config: dict[str, Any], path: str, content: bytes) -> str | Non
     m = SIGNATURE_PATH_RE.fullmatch(path)
     if m is None or rec.get("kind") != "individual" or not _int(rec.get("github_id"), int(m[1])):
         return "the record does not match its path"
-    if not record_published(config, rec):
+    text = record_text(config, rec, history)
+    if text is None:
         return "the version or digest is not a published one"
     if _int(rec.get("schema"), 2):
-        return check_signin_record(config, rec)
+        return check_signin_record(config, rec, text)
     return check_comment_record(config, rec)
 
 
@@ -1338,8 +1363,10 @@ SIGNIN_FIELDS = {
 SIGNIN_EVIDENCE = {"authorized_at", "signin_client_id", "context_pr_url", "site_commit", "lang"}
 
 
-def check_signin_record(config: dict[str, Any], rec: dict[str, Any]) -> str | None:
-    """Schema 2: an acceptance made by signing in.
+def check_signin_record(
+    config: dict[str, Any], rec: dict[str, Any], text: dict[str, Any]
+) -> str | None:
+    """Schema 2: an acceptance made by signing in, of ``text`` (record_text).
 
     As registry/schema/individual.schema.json says; worker/src/registry.ts
     checks the same."""
@@ -1351,7 +1378,7 @@ def check_signin_record(config: dict[str, Any], rec: dict[str, Any]) -> str | No
         rec["agreement"] == config["agreement"]
         and rec["method"] == "signin"
         and info.get("flow") == "signin"
-        and rec["sentence_sha256"] == sha256(info["sentence"])
+        and rec["sentence_sha256"] == sha256(text["sentence"])
         and is_login(rec["login_at_signing"])
         and _pos_int(rec["recorder_run_id"])
         and _matches(rec["recorder_commit"], HEX40_RE)
@@ -1664,7 +1691,7 @@ def verify_history(
                 ):
                     continue
                 content = git(root, "show", f"{sha}:{path}")
-                problem = check_record(config, path, content)
+                problem = check_record(config, path, content, history=True)
                 if problem:
                     findings.append(Finding(sha, f"{path}: {problem}"))
                 elif witness is not None and sha not in checked and not pending:

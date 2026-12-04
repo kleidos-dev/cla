@@ -293,6 +293,30 @@ class Versions(unittest.TestCase):
             with self.subTest(record):
                 self.assertIs(cla.record_published(config, record), False)
 
+    def test_a_withdrawn_text_is_published_for_the_history_alone(self) -> None:
+        """A version corrected in place keeps its old texts under withdrawn (config.json)."""
+        config = config_with(CONFIG_V2)
+        other = {"set_sha256": "d" * 64, "sentence": "another withdrawn text"}
+        old = {"set_sha256": "e" * 64, "sentence": "the text before the correction"}
+        config["versions"]["2"]["withdrawn"] = [other, old]
+        current = config["versions"]["2"]
+        record = {"version": 2, "set_sha256": old["set_sha256"]}
+        self.assertIs(cla.record_text(config, record, True), old)
+        self.assertIs(cla.record_text(config, {**record, "set_sha256": DIGEST_V2}, True), current)
+        self.assertIs(cla.record_text(config, {**record, "set_sha256": DIGEST_V2}, False), current)
+        self.assertIs(cla.record_published(config, record), False)
+        self.assertIs(cla.record_valid(config, record), False)
+        refused: tuple[tuple[dict[str, Any], bool], ...] = (
+            (record, False),
+            ({**record, "set_sha256": "f" * 64}, True),
+            ({**record, "version": "2"}, True),
+            ({**record, "version": 7}, True),
+            ({"version": 1, "set_sha256": old["set_sha256"]}, True),
+        )
+        for rec, history in refused:
+            with self.subTest(rec=rec, history=history):
+                self.assertIsNone(cla.record_text(config, rec, history))
+
 
 if __name__ == "__main__":
     unittest.main()
