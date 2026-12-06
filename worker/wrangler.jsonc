@@ -13,7 +13,16 @@
   "account_id": "2f9553317101da9ffc30c2df87ee808c",
   "workers_dev": false,
   "preview_urls": false,
-  "routes": [{ "pattern": "cla.kleidos.dev", "custom_domain": true }],
+  // Routes and not a custom domain: cla.kleidos.dev is a custom hostname of
+  // the kleidos.eu zone (Cloudflare for SaaS), served on that zone's
+  // addresses since 2026-12-07, which LaLiga's court-ordered IP blocks of
+  // kleidos.dev's own pair do not reach. The first route serves it; the
+  // second answers if the record is ever put back on the kleidos.dev zone.
+  // A custom domain would take the record back to the kleidos.dev zone.
+  "routes": [
+    { "pattern": "cla.kleidos.dev/*", "zone_name": "kleidos.eu" },
+    { "pattern": "cla.kleidos.dev/*", "zone_name": "kleidos.dev" }
+  ],
   // The agreement, the notices, the stylesheet, the mark and the button's
   // drawings are bundled as text and the fonts as bytes, so the deployed
   // Worker serves the bytes of the commit it was built from.
