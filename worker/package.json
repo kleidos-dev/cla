@@ -27,7 +27,7 @@
   "devDependencies": {
     "@actions/expressions": "0.3.62",
     "@axe-core/playwright": "4.14.1",
-    "@cloudflare/vitest-plugin": "1.10.0",
+    "@cloudflare/vitest-plugin": "1.10.3",
     "@cloudflare/workers-types": "5.20261128.1",
     "@eslint/js": "10.0.1",
     "@stryker-mutator/core": "10.1.1",
