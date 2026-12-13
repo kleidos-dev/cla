@@ -12,13 +12,13 @@ repos:
   # The quality kit's hooks (kleidos-dev/.github, docs/quality.md): nothing of
   # them is held here, and Dependabot moves the rev.
   - repo: https://github.com/kleidos-dev/.github
-    rev: v3.5.0
+    rev: v3.5.1
     hooks:
       - id: kleidos-kit
       - id: kleidos-commit-msg
       - id: kleidos-mypy
   - repo: https://github.com/crate-ci/typos
-    rev: 276087d9a4f06398b3e04825487805e2d7375888  # frozen: v1.52.2
+    rev: 530a344fe896d73d3051f14d9985d10463c95fba  # frozen: v1.53.0
     hooks:
       - id: typos
         # Report, never rewrite: a spelling "fix" inside code (a regex, an
