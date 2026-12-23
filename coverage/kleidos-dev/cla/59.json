@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "kind": "coverage",
+  "repo": "kleidos-dev/cla",
+  "pr": 59,
+  "merge_sha": "a93187f67f6f318333655ef67d6197c5b7ba823d",
+  "merged_at": "2026-12-23T23:12:00Z",
+  "github_ids": [],
+  "versions": {},
+  "recorded_at": "2026-12-23T23:12:22Z",
+  "recorder_run_id": 51460936391
+}
