@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 José M. Requena Plens
 // SPDX-License-Identifier: MIT
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { beforeAll, describe, expect, it } from "vitest";
 import type { Keys } from "../../src/keys";
 import { csrfToken, csrfVerify, keysFor, open, seal } from "../../src/keys";
@@ -149,7 +149,7 @@ describe("a sealed value", () => {
 
   it("any text a cookie could carry opens to null, never throwing", async () => {
     await fc.assert(
-      fc.asyncProperty(fc.oneof(fc.string(), fc.uint8Array({ maxLength: 80 }).map(b64urlEncode)), async (s) => {
+      fc.property(fc.oneof(fc.string(), fc.uint8Array({ maxLength: 80 }).map(b64urlEncode)), async (s) => {
         expect(await open(keys.session, AAD, s)).toBeNull();
       }),
       { seed: seed(6) },

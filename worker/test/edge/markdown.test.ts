@@ -6,7 +6,7 @@
  * the ids of the headings, and on any text whatever the HTML is the
  * renderer's own, with no link of a kind it does not keep.
  */
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { escapeHtml, renderInline, renderMarkdown } from "../../src/markdown";
 import { readHtml } from "../readhtml";
@@ -163,8 +163,8 @@ const markdownish = fc
   .map((parts) => parts.join(""));
 
 describe("rendering any text", () => {
-  it("gives only the renderer's own HTML, links of a kept kind and ids of the prefix", () => {
-    fc.assert(
+  it("gives only the renderer's own HTML, links of a kept kind and ids of the prefix", async () => {
+    await fc.assert(
       fc.property(fc.oneof(markdownish, fc.string({ maxLength: 60 })), (src) => {
         const r = renderMarkdown(src, { headingShift: 1, idPrefix: "p" });
         const read = readHtml(r.html);
@@ -176,8 +176,8 @@ describe("rendering any text", () => {
     );
   });
 
-  it("writes no character of the source as markup: every < of the output is the renderer's", () => {
-    fc.assert(
+  it("writes no character of the source as markup: every < of the output is the renderer's", async () => {
+    await fc.assert(
       fc.property(markdownish, (src) => {
         const out = renderMarkdown(src).html.replace(/<\/?(?:p|ul|ol|li|h[1-6]|br|strong|em|code|a)(?: href="[^"]*")?>/g, "");
         expect(out).not.toMatch(/[<>"']/);

@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 José M. Requena Plens
 // SPDX-License-Identifier: MIT
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { b64urlDecode, b64urlEncode, byCodeUnits, clientIp, fromUtf8, hex, isLogin, must, normalizeSentence, nowSeconds, posInt, randomB64url, readCapped, safeEqual, sha256Hex, stripEnd, utf8 } from "../../src/util";
 import vectors from "../../../registry/tests/normalize-vectors.json";
@@ -23,8 +23,8 @@ describe("text and bytes", () => {
     expect(fromUtf8(new Uint8Array([0xef, 0xbb, 0xbf, 0x61]))).toBe("\ufeffa");
   });
 
-  it("any well-formed text survives the round trip", () => {
-    fc.assert(
+  it("any well-formed text survives the round trip", async () => {
+    await fc.assert(
       fc.property(fc.string({ unit: "binary" }).map((s) => s.toWellFormed()), (s) => {
         expect(fromUtf8(utf8(s))).toBe(s);
       }),
@@ -84,8 +84,8 @@ describe("base64url", () => {
     expect(b64urlDecode(s)).toBeNull();
   });
 
-  it("whatever is encoded decodes to itself, in the alphabet only", () => {
-    fc.assert(
+  it("whatever is encoded decodes to itself, in the alphabet only", async () => {
+    await fc.assert(
       fc.property(bytes, (b) => {
         const s = b64urlEncode(b);
         expect(s).toMatch(/^[A-Za-z0-9_-]*$/);
@@ -95,8 +95,8 @@ describe("base64url", () => {
     );
   });
 
-  it("any text decodes to bytes or to null, never throwing", () => {
-    fc.assert(
+  it("any text decodes to bytes or to null, never throwing", async () => {
+    await fc.assert(
       fc.property(fc.oneof(fc.string(), fc.string({ unit: fc.constantFrom(...Array.from("AZaz09-_=+/ \n")) })), (s) => {
         const out = b64urlDecode(s);
         expect(out === null).toBe(!/^[A-Za-z0-9_-]*$/.test(s) || /\n/.test(s) || s.length % 4 === 1);
@@ -193,8 +193,8 @@ describe("normalizeSentence", () => {
     expect(normalizeSentence(" \n ")).toBe("");
   });
 
-  it("is idempotent, and equal for canonically equivalent texts", () => {
-    fc.assert(
+  it("is idempotent, and equal for canonically equivalent texts", async () => {
+    await fc.assert(
       fc.property(fc.string({ unit: "binary" }), (s) => {
         const once = normalizeSentence(s);
         expect(normalizeSentence(once)).toBe(once);

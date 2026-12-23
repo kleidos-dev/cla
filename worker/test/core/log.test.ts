@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 José M. Requena Plens
 // SPDX-License-Identifier: MIT
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { LogValue } from "../../src/log";
 import { log } from "../../src/log";
@@ -95,11 +95,11 @@ describe("the fields", () => {
     expect(lines).toEqual(['{"msg":"m","repo":"a/b","reason":"redacted","pr":1,"count":2}']);
   });
 
-  it("whatever is logged, the line is one JSON object with allowed names and safe values only", () => {
+  it("whatever is logged, the line is one JSON object with allowed names and safe values only", async () => {
     const typed = fc.oneof(fc.string(), fc.integer(), fc.boolean(), fc.constant(null));
     const other = fc.oneof(fc.array(fc.string()), fc.object(), fc.string().map((s) => ({ toString: () => s })), fc.bigInt());
     const name = fc.oneof(fc.constantFrom(...ALLOWED), fc.string());
-    fc.assert(
+    await fc.assert(
       fc.property(fc.oneof(fc.string(), fc.array(fc.string())), fc.dictionary(name, fc.oneof(typed, other)), (m, fields) => {
         for (const [k, v] of Object.entries(written(m as string, fields as Record<string, LogValue>))) {
           expect(k === "msg" || ALLOWED.includes(k)).toBe(true);

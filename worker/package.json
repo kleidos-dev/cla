@@ -27,37 +27,37 @@
   "devDependencies": {
     "@actions/expressions": "0.3.62",
     "@axe-core/playwright": "4.14.1",
-    "@cloudflare/vitest-plugin": "1.10.0",
-    "@cloudflare/workers-types": "5.20261128.1",
+    "@cloudflare/vitest-plugin": "1.13.2",
+    "@cloudflare/workers-types": "5.20261217.1",
     "@eslint/js": "10.0.1",
-    "@stryker-mutator/core": "10.1.1",
-    "@stryker-mutator/instrumenter": "10.1.1",
-    "@stryker-mutator/vitest-runner": "10.1.1",
-    "@types/node": "26.6.11",
-    "@typescript/native": "npm:typescript@7.0.2",
+    "@stryker-mutator/core": "10.2.0",
+    "@stryker-mutator/instrumenter": "10.2.0",
+    "@stryker-mutator/vitest-runner": "10.2.0",
+    "@types/node": "26.6.12",
+    "@typescript/native": "npm:typescript@7.1.2",
     "@vitest/coverage-istanbul": "5.1.2",
-    "eslint": "10.16.0",
-    "fast-check": "4.11.0",
-    "playwright-core": "1.65.1",
+    "eslint": "10.17.0",
+    "fast-check": "5.0.1",
+    "playwright-core": "1.66.1",
     "typescript": "npm:@typescript/typescript6@6.0.2",
-    "typescript-eslint": "8.74.0",
+    "typescript-eslint": "8.77.0",
     "vitest": "5.1.2",
-    "wrangler": "4.169.0",
+    "wrangler": "4.177.0",
     "yaml": "2.9.1"
   },
   "overrides": {
     "@stryker-mutator/core": {
-      "minimatch": "11.0.10"
+      "minimatch": "11.0.22"
     },
     "miniflare": {
-      "ws": "8.23.1"
+      "ws": "8.23.4"
     },
     "typed-rest-client": {
-      "qs": "6.17.1"
+      "qs": "6.17.2"
     }
   },
   "allowScripts": {
     "esbuild@0.28.2": true,
-    "workerd@1.20261127.1": true
+    "workerd@1.20261217.1": true
   }
 }

@@ -6,7 +6,7 @@
  * drawing, the paths the bot writes are the only ones served, and each
  * drawing is a plain SVG with nothing that runs or loads.
  */
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import type { ButtonState } from "../../src/button";
 import { BUTTON_VERSION, buttonAlt, buttonPath, buttonState, buttonSvg, parseButtonPath } from "../../src/button";
@@ -50,8 +50,8 @@ describe("the address of a button", () => {
     expect(buttonPath(buttonState(0, 0, false), 0, 0)).toBe("/button/v2/needed-0-0.svg");
   });
 
-  it("is read back as the state and counts it was written from, for every state the bot can write, needed with nobody counted included", () => {
-    fc.assert(
+  it("is read back as the state and counts it was written from, for every state the bot can write, needed with nobody counted included", async () => {
+    await fc.assert(
       fc.property(fc.integer({ min: 0, max: 999 }), fc.integer({ min: 0, max: 999 }), fc.boolean(), (a, b, clear) => {
         const total = Math.max(a, b);
         const signed = clear ? total : Math.min(a, b);
@@ -124,8 +124,8 @@ describe("the drawing of a button", () => {
     expect(buttonSvg("none", 0, 0)).not.toContain('rx="12"/>');
   });
 
-  it("is a plain SVG of its own size, titled with its words, with nothing that runs or loads", () => {
-    fc.assert(
+  it("is a plain SVG of its own size, titled with its words, with nothing that runs or loads", async () => {
+    await fc.assert(
       fc.property(fc.constantFrom<ButtonState>("needed", "partial", "signed", "none"), fc.integer({ min: 0, max: 999 }), fc.integer({ min: 1, max: 999 }), (state, a, b) => {
         const total = state === "none" ? 0 : b;
         const signed = state === "needed" || state === "none" ? 0 : state === "signed" ? total : Math.min(Math.max(a, 1), total);

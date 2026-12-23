@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 José M. Requena Plens
 // SPDX-License-Identifier: MIT
 /** The GitHub client: what it sends, and what every answer GitHub can give turns into. */
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { ConfiguredEnv } from "../../src/env";
 import { API, GitHub, GitHubError, NotAllowedError, WEB, appJwt, nextLink, resetGitHubCaches } from "../../src/github";
@@ -499,8 +499,8 @@ describe("the next page's link", () => {
     expect(nextLink(`<${url}>; rel="next"`)).toBeNull();
   });
 
-  it("whatever the header says, it is null or an address of the API", () => {
-    fc.assert(
+  it("whatever the header says, it is null or an address of the API", async () => {
+    await fc.assert(
       fc.property(fc.array(fc.constantFrom("<", ">", ";", ",", " ", 'rel="next"', API, "https://evil.example", "/x", '"'), { maxLength: 30 }), (pieces) => {
         const url = nextLink(pieces.join(""));
         if (url !== null) expect(url.startsWith(`${API}/`)).toBe(true);

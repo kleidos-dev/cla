@@ -6,7 +6,7 @@
  * their identifiers only, refuses every field that is wrong, and never
  * throws, whatever JSON it is handed.
  */
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import type { QueueMessage } from "../../src/messages";
 import { isRepoName, parseMessage } from "../../src/messages";
@@ -128,8 +128,8 @@ const message: fc.Arbitrary<QueueMessage> = (() => {
 })();
 
 describe("parseMessage over generated input", () => {
-  it("gives back every valid message as it was written, through JSON as the queue carries it", () => {
-    fc.assert(
+  it("gives back every valid message as it was written, through JSON as the queue carries it", async () => {
+    await fc.assert(
       fc.property(message, (m) => {
         expect(parseMessage(JSON.parse(JSON.stringify(m)))).toEqual(m);
       }),
@@ -137,8 +137,8 @@ describe("parseMessage over generated input", () => {
     );
   });
 
-  it("never throws, and keeps nothing it was not asked for, on any JSON value", () => {
-    fc.assert(
+  it("never throws, and keeps nothing it was not asked for, on any JSON value", async () => {
+    await fc.assert(
       fc.property(fc.oneof(fc.jsonValue(), fc.record({ kind: fc.constantFrom("evaluate", "release", "held", "coverage", "installation"), repo: fc.jsonValue(), pr: fc.jsonValue(), sha: fc.jsonValue(), installation: fc.jsonValue(), attempt: fc.jsonValue() }, { requiredKeys: ["kind"] })), (v) => {
         const m = parseMessage(v);
         if (m !== null) expect(parseMessage(m)).toEqual(m);

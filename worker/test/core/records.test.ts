@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 José M. Requena Plens
 // SPDX-License-Identifier: MIT
 /** Whether a file of the register is a signature, whether it counts, and whom an entity covers: no request is made here. */
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import type { Config, Entity, SignatureRecord } from "../../src/registry";
 import { coveringEntity, flowOf, isSignatureRecord, recordValid } from "../../src/registry";
@@ -169,8 +169,8 @@ describe.each([
     expect(isSignatureRecord(inherited, ID)).toBe(false);
   });
 
-  it("no one value put in the place of one field turns another record into it", () => {
-    fc.assert(
+  it("no one value put in the place of one field turns another record into it", async () => {
+    await fc.assert(
       fc.property(fc.constantFrom(...paths.filter((p) => p !== "evidence")), fc.jsonValue(), (path, v) => {
         const r = withField(base, path, v);
         // What passes is exactly a value the field's own rule takes: a text or a number, never a container.
@@ -211,8 +211,8 @@ describe("what is no record at all", () => {
     expect(isSignatureRecord({ ...SIGNIN, evidence: undefined }, ID)).toBe(false);
   });
 
-  it("any JSON value is answered, never thrown on", () => {
-    fc.assert(
+  it("any JSON value is answered, never thrown on", async () => {
+    await fc.assert(
       fc.property(fc.jsonValue(), (v) => {
         expect(isSignatureRecord(v, ID)).toBe(false);
       }),

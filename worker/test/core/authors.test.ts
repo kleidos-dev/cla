@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 José M. Requena Plens
 // SPDX-License-Identifier: MIT
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import type { CommitNode, GitActor } from "../../src/authors";
 import { coAuthorEmails, commitAuthors, parseNoreply } from "../../src/authors";
@@ -65,8 +65,8 @@ describe("a GitHub no-reply address", () => {
     expect(parseNoreply(email)).toBeNull();
   });
 
-  it("never throws, and an account it names has an id and a login GitHub can have", () => {
-    fc.assert(
+  it("never throws, and an account it names has an id and a login GitHub can have", async () => {
+    await fc.assert(
       fc.property(fc.oneof(fc.string(), fc.tuple(fc.string({ unit: fc.constantFrom("0", "1", "9", "\u0661", "-") }), fc.string({ unit: fc.constantFrom("a", "-", "_", "[bot]", "\u017f") })).map(([id, l]) => `${id}+${l}${NOREPLY}`)), (s) => {
         const a = parseNoreply(s);
         if (a) expect(Number.isSafeInteger(a.id) && a.id > 0 && isLogin(a.login)).toBe(true);
@@ -146,8 +146,8 @@ describe("the Co-authored-by trailers of a message", () => {
     expect(reads).toBeLessThan(10);
   });
 
-  it("never throws, and every address is lower case with no bracket", () => {
-    fc.assert(
+  it("never throws, and every address is lower case with no bracket", async () => {
+    await fc.assert(
       fc.property(fc.string({ unit: fc.constantFrom("Co-authored-by: ", "<", ">", "b@x.org", "B", " ", "\t", "\n", "\r", "\u2028", "\u0085") }), (m) => {
         for (const e of coAuthorEmails(m)) expect(e).toMatch(/^[^<>\n\r\u2028\u2029 \tA-Z]+$/);
       }),
