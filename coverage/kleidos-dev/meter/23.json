@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "kind": "coverage",
+  "repo": "kleidos-dev/meter",
+  "pr": 23,
+  "merge_sha": "02bea2d3ca6d37d45f6437169de68b7081c4c41d",
+  "merged_at": "2026-12-23T22:44:14Z",
+  "github_ids": [],
+  "versions": {},
+  "recorded_at": "2026-12-24T11:54:57Z",
+  "recorder_run_id": 51579640258
+}
