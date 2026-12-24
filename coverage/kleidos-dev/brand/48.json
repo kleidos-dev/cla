@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "kind": "coverage",
+  "repo": "kleidos-dev/brand",
+  "pr": 48,
+  "merge_sha": "6fac08c7daecfcf2cd58ac14213afb48d3320ba6",
+  "merged_at": "2026-12-23T23:33:44Z",
+  "github_ids": [],
+  "versions": {},
+  "recorded_at": "2026-12-24T11:54:00Z",
+  "recorder_run_id": 51579490284
+}
