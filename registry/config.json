@@ -43,7 +43,11 @@
     }
   },
   "served_repositories": {
-    "kleidos-dev/cla": { "auto_approve": false }
+    "kleidos-dev/.github": { "auto_approve": false },
+    "kleidos-dev/boards": { "auto_approve": false },
+    "kleidos-dev/brand": { "auto_approve": false },
+    "kleidos-dev/cla": { "auto_approve": false },
+    "kleidos-dev/meter": { "auto_approve": false }
   },
   "exempt": [
     { "id": 28966312, "login": "jmrplens", "why": "the project owner" },

@@ -256,7 +256,7 @@ describe("web signing", () => {
     const w = await world();
     const { pr } = await setup(w);
     const a = new Browser(w, alice);
-    for (const ret of ["https://evil.example/", "//evil.example/sign/kleidos-dev/cla-sandbox/1", `/sign/${SANDBOX}/${pr.number}/../../x`, `/sign/kleidos-dev%2Fcla-sandbox/${pr.number}`, "/sign/kleidos-dev/boards/1", `/sign/${SANDBOX}/0`, `/sign/${SANDBOX}/${pr.number}?x=1`, ""]) {
+    for (const ret of ["https://evil.example/", "//evil.example/sign/kleidos-dev/cla-sandbox/1", `/sign/${SANDBOX}/${pr.number}/../../x`, `/sign/kleidos-dev%2Fcla-sandbox/${pr.number}`, "/sign/kleidos-dev/unserved/1", `/sign/${SANDBOX}/0`, `/sign/${SANDBOX}/${pr.number}?x=1`, ""]) {
       const r = await a.get(`/auth/login?return=${encodeURIComponent(ret)}`);
       expect(r.status, ret).not.toBe(302);
       expect(r.headers.get("location")).toBeNull();

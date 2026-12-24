@@ -284,8 +284,8 @@ describe("evaluation", () => {
 
   it("a repository that is not served, or installed on another account, is left alone", async () => {
     const w = await world();
-    w.gh.addRepo("kleidos-dev/boards");
-    const pr = openPr(w, alice, { repo: "kleidos-dev/boards" });
+    w.gh.addRepo("kleidos-dev/unserved");
+    const pr = openPr(w, alice, { repo: "kleidos-dev/unserved" });
     await opened(w, pr);
     expect(w.gh.checkRuns).toHaveLength(0);
     expect(w.gh.writes()).toEqual([]);

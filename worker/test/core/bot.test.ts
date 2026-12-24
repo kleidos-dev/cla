@@ -73,12 +73,12 @@ const checkWrite = (r: Seen | undefined) => r?.body as { conclusion: string; out
 
 describe("an evaluation", () => {
   it("of a repository that is not served reads its configuration and stops", async () => {
-    const pr = openPr(w, alice, { repo: "kleidos-dev/boards" });
-    w.gh.addRepo("kleidos-dev/boards");
+    const pr = openPr(w, alice, { repo: "kleidos-dev/unserved" });
+    w.gh.addRepo("kleidos-dev/unserved");
     await evaluate(b, evaluation(pr));
     expect(tokens()).toEqual([{ contents: "read" }]);
-    expect(w.gh.seen(/boards/)).toEqual([]);
-    expect(logged()).toEqual([{ msg: "evaluate skipped", repo: "kleidos-dev/boards", reason: "not_served" }]);
+    expect(w.gh.seen(/unserved/)).toEqual([]);
+    expect(logged()).toEqual([{ msg: "evaluate skipped", repo: "kleidos-dev/unserved", reason: "not_served" }]);
     expect(queued()).toEqual([]);
   });
 
@@ -588,10 +588,10 @@ describe("a release", () => {
   });
 
   it.each([
-    ["is not served", "kleidos-dev/boards"],
+    ["is not served", "kleidos-dev/unserved"],
     ["does not approve by itself", REGISTRY],
   ])("in a repository that %s does nothing, and buys no token for it", async (_what, repo) => {
-    w.gh.addRepo("kleidos-dev/boards");
+    w.gh.addRepo("kleidos-dev/unserved");
     const pr = openPr(w, alice, { repo });
     check(pr);
     run(pr);
@@ -817,7 +817,7 @@ describe("a held run", () => {
   });
 
   it("in a repository that is not served does nothing", async () => {
-    await held(b, { kind: "held", repo: "kleidos-dev/boards", sha: sha() });
+    await held(b, { kind: "held", repo: "kleidos-dev/unserved", sha: sha() });
     expect(tokens()).toEqual([{ contents: "read" }]);
     expect(queued()).toEqual([]);
   });
@@ -837,7 +837,7 @@ describe("a merged pull request", () => {
   });
 
   it("of a repository that is not served has not", async () => {
-    await coverage(b, { kind: "coverage", repo: "kleidos-dev/boards", pr: 7 });
+    await coverage(b, { kind: "coverage", repo: "kleidos-dev/unserved", pr: 7 });
     expect(w.gh.dispatches).toEqual([]);
   });
 
@@ -1034,7 +1034,7 @@ describe("the cron", () => {
 
   it("evaluates every open pull request of every served repository", async () => {
     const [a, c, other] = [openPr(w, alice), openPr(w, alice), openPr(w, alice, { repo: REGISTRY })];
-    openPr(w, alice, { repo: "kleidos-dev/boards" });
+    openPr(w, alice, { repo: "kleidos-dev/unserved" });
     await cron(b);
     const asked = queued().map((s) => s.body);
     expect(asked).toEqual([
