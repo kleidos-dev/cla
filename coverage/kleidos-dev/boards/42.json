@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "kind": "coverage",
+  "repo": "kleidos-dev/boards",
+  "pr": 42,
+  "merge_sha": "4db11d30f3eac30852b23ab02ff9ad0327c71ec1",
+  "merged_at": "2026-12-26T19:48:09Z",
+  "github_ids": [],
+  "versions": {},
+  "recorded_at": "2026-12-26T19:48:30Z",
+  "recorder_run_id": 51999497720
+}
